@@ -28,19 +28,26 @@
       text-align: center;
     }
     header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.4rem; }
-    header p.subtitle { font-size: 1.05rem; color: #cbd5e1; max-width: 720px; margin: 0 auto 1.2rem; }
+    header p.subtitle { font-size: 1.05rem; color: #cbd5e1; max-width: 740px; margin: 0 auto 1.35rem; }
     .links a {
       display: inline-block;
       color: #ffffff;
       background: rgba(255, 255, 255, 0.14);
-      padding: 0.45rem 0.95rem;
+      padding: 0.48rem 1rem;
       margin: 0.25rem;
       border-radius: 6px;
       text-decoration: none;
       font-size: 0.9rem;
       border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.2s ease;
     }
     .links a:hover { background: var(--accent); border-color: var(--accent); }
+    .links a.btn-cv {
+      background: #2563eb;
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+    .links a.btn-cv:hover { background: #1d4ed8; border-color: #1d4ed8; }
     nav {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -48,6 +55,7 @@
       padding: 0.75rem 1rem;
       position: sticky;
       top: 0;
+      z-index: 10;
     }
     nav a {
       color: var(--primary);
@@ -57,7 +65,7 @@
       font-size: 0.95rem;
     }
     nav a:hover { color: var(--accent); }
-    main { max-width: 920px; margin: 2rem auto; padding: 0 1.25rem; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
     section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -72,6 +80,21 @@
       padding-bottom: 0.4rem;
       margin-bottom: 1rem;
     }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 1.65rem; font-weight: 700; color: var(--primary); }
+    .stat-card .lbl { font-size: 0.85rem; color: var(--muted); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -84,8 +107,32 @@
       padding: 1rem;
     }
     .tag-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 0.3rem; }
-    ul { padding-left: 1.25rem; }
-    li { margin-bottom: 0.55rem; }
+    .pub-list { list-style: none; padding-left: 0; }
+    .pub-item {
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--bg);
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 0.85rem;
+    }
+    .pub-title { font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .pub-authors { font-size: 0.92rem; color: #334155; }
+    .pub-journal { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+    .doi-link {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+    .doi-link:hover { background: var(--accent); color: #ffffff; }
+    ul.simple-list { padding-left: 1.25rem; }
+    ul.simple-list li { margin-bottom: 0.55rem; }
     .meta { color: var(--muted); font-size: 0.9rem; }
     footer {
       text-align: center;
@@ -100,11 +147,12 @@
   <header>
     <h1>Dr. Somnath Ladhane</h1>
     <p class="subtitle">
-      PhD in Physics | Thin-Film Materials &amp; Optoelectronics | Photoelectrochemical Water Splitting &amp; Photodetectors
+      PhD in Physics | Vacuum Technology &bull; Solar Energy &bull; Hydrogen Evolution &bull; Photo-electrochemistry
     </p>
     <div class="links">
+      <a href="CV.pdf" class="btn-cv" target="_blank" download>Download CV (PDF)</a>
       <a href="mailto:YOUR_EMAIL@example.com">Email</a>
-      <a href="https://scholar.google.com" target="_blank">Google Scholar (34 Publications)</a>
+      <a href="https://scholar.google.com/citations?hl=en&user=LJ_M_pQAAAAJ" target="_blank">Google Scholar</a>
       <a href="https://orcid.org" target="_blank">ORCID</a>
       <a href="https://linkedin.com" target="_blank">LinkedIn</a>
     </div>
@@ -123,11 +171,26 @@
     <section id="about">
       <h2>About Me</h2>
       <p>
-        I hold a PhD in Physics from the <strong>Department of Physics &amp; Centre for Energy Studies, Savitribai Phule Pune University (SPPU)</strong>, Pune, India. My research focuses on the fabrication and characterization of 2D transition metal dichalcogenides (TMDs) and metal oxide/chalcogenide heterostructures for clean hydrogen production and optoelectronic devices.
+        I hold a PhD in Physics from the <strong>Department of Physics &amp; Centre for Energy Studies, Savitribai Phule Pune University (SPPU)</strong>, Pune, India. My research focuses on vacuum technology, RF-magnetron-sputtered 2D transition metal dichalcogenides (TMDs), and metal oxide/chalcogenide heterostructures for photoelectrochemical (PEC) water splitting, hydrogen evolution, and optoelectronics.
       </p>
-      <p style="margin-top: 0.75rem;">
-        I have authored and co-authored <strong>34 peer-reviewed research articles</strong> in international journals, served as a peer reviewer for IEEE conferences, and actively teach and mentor undergraduate and postgraduate physics students.
-      </p>
+      <div class="stats" style="margin-top: 1.25rem; margin-bottom: 0;">
+        <div class="stat-card">
+          <div class="num">270</div>
+          <div class="lbl">Google Scholar Citations</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">10</div>
+          <div class="lbl">h-index</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">13</div>
+          <div class="lbl">i10-index</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">34+</div>
+          <div class="lbl">Peer-Reviewed Articles</div>
+        </div>
+      </div>
     </section>
 
     <section id="research">
@@ -139,30 +202,99 @@
         </div>
         <div class="tag-box">
           <h3>Heterostructures for PEC</h3>
-          <p class="meta">TiO<sub>2</sub>/WS<sub>2</sub>, Fe<sub>2</sub>O<sub>3</sub>/WS<sub>2</sub>, CdS/WS<sub>2</sub>, TiO<sub>2</sub>/MoS<sub>2</sub>, and Fe<sub>2</sub>O<sub>3</sub>/MoS<sub>2</sub> photoelectrodes for solar-driven water splitting (~5.44 mA/cm<sup>2</sup> achieved in doctoral work).</p>
+          <p class="meta">TiO<sub>2</sub>/WS<sub>2</sub>, Fe<sub>2</sub>O<sub>3</sub>/WS<sub>2</sub>, CdS/WS<sub>2</sub>, TiO<sub>2</sub>/MoS<sub>2</sub>, and Fe<sub>2</sub>O<sub>3</sub>/MoS<sub>2</sub> photoelectrodes for solar-driven water splitting.</p>
         </div>
         <div class="tag-box">
           <h3>Photodetectors &amp; Devices</h3>
-          <p class="meta">Design, fabrication, and testing of light-sensitive semiconductor devices and discrete electronic switching circuits.</p>
+          <p class="meta">Fabrication and characterization of &gamma;-In<sub>2</sub>Se<sub>3</sub>, perovskite, and heterojunction photodetectors and switching circuits.</p>
         </div>
       </div>
     </section>
 
     <section id="publications">
-      <h2>Selected Publications &amp; Journals</h2>
-      <p class="meta" style="margin-bottom: 0.75rem;">
-        34 peer-reviewed articles indexed on Google Scholar across leading materials science, energy, and sensor journals.
+      <h2>Selected Publications</h2>
+      <p class="meta" style="margin-bottom: 1rem;">
+        Selected first-author and collaborative articles from my <a href="https://scholar.google.com/citations?hl=en&user=LJ_M_pQAAAAJ" target="_blank" style="color: var(--accent);">Google Scholar profile</a>.
       </p>
-      <ul>
-        <li><strong>2026:</strong> First-author studies on RF-sputtered MoS<sub>2</sub> morphology tailoring and Fe<sub>2</sub>O<sub>3</sub>/MoS<sub>2</sub> &amp; Fe<sub>2</sub>O<sub>3</sub>/WS<sub>2</sub> heterostructures for photoelectrochemical water splitting <em>(Advanced Materials Interfaces; Surfaces and Interfaces; Journal of Materials Science: Materials in Energy)</em>.</li>
-        <li><strong>Doctoral &amp; Collaborative Work:</strong> Published in <em>ChemElectroChem</em>, <em>Journal of Power Sources</em>, <em>International Journal of Hydrogen Energy</em>, <em>Materials Chemistry and Physics</em>, and <em>IEEE Sensors Journal</em>.</li>
-        <li><em>Add your top 5–10 direct paper links/DOIs here, or link directly to your Google Scholar profile above.</em></li>
+
+      <ul class="pub-list">
+
+        <li class="pub-item">
+          <div class="pub-title">Enhanced Photoelectrochemical Activity Realized from WS<sub>2</sub> Thin Films Prepared by RF-Magnetron Sputtering for Water Splitting</div>
+          <div class="pub-authors"><strong>S. Ladhane</strong>, S. Shah, P. Shinde, A. Punde, A. Waghmare, Y. Hase, B. R. Bade, et al.</div>
+          <div class="pub-journal"><em>ChemElectroChem</em>, 11 (7), e202400002 (2024)</div>
+          <a href="https://scholar.google.com/scholar?q=Enhanced+Photoelectrochemical+Activity+Realized+from+WS2+Thin+Films+Prepared+by+RF-Magnetron+Sputtering+for+Water+Splitting" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Direct growth of WS<sub>2</sub> nanosheets using RF-magnetron sputtering on hydrothermally grown TiO<sub>2</sub> nanorods for enhancing photoelectrochemical water splitting</div>
+          <div class="pub-authors"><strong>S. Ladhane</strong>, S. Shah, V. Doiphode, P. Shinde, A. Punde, D. Kale, S. Rahane, et al.</div>
+          <div class="pub-journal"><em>Materials Chemistry and Physics</em>, 334, 130440 (2025)</div>
+          <a href="https://scholar.google.com/scholar?q=Direct+growth+of+WS2+nanosheets+using+RF-magnetron+sputtering+on+hydrothermally+grown+TiO2+nanorods" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Tailoring CdS/WS<sub>2</sub> heterostructures for enhanced photoelectrochemical water splitting via RF magnetron sputtering</div>
+          <div class="pub-authors"><strong>S. Ladhane</strong>, S. Shah, V. Doiphode, P. Shinde, D. Kale, S. Rahane, et al.</div>
+          <div class="pub-journal"><em>Journal of Power Sources</em>, 656, 238056 (2025)</div>
+          <a href="https://scholar.google.com/scholar?q=Tailoring+CdS+WS2+heterostructures+for+enhanced+photoelectrochemical+water+splitting+via+RF+magnetron+sputtering" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Pressure-dependent growth of RF-sputtered WS<sub>2</sub> nanostructures for enhanced hydrogen production via photoelectrochemical water splitting</div>
+          <div class="pub-authors"><strong>S. Ladhane</strong>, S. Shah, V. Doiphode, P. Shinde, D. Kale, S. Rahane, et al.</div>
+          <div class="pub-journal"><em>Journal of Power Sources</em>, 640, 236786 (2025)</div>
+          <a href="https://scholar.google.com/scholar?q=Pressure-dependent+growth+of+RF-sputtered+WS2+nanostructures+for+enhanced+hydrogen+production" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Defect-Driven Charge Separation in Ba-Doped SrTiO<sub>3</sub>: Correlating Photoelectrochemical Performance With Dye-Selective Photocatalysis</div>
+          <div class="pub-authors">S. A. Nikam, <strong>S. Ladhane</strong>, V. P. Mhaske, G. H. Jain, S. R. Jadkar, S. P. Patole, et al.</div>
+          <div class="pub-journal"><em>Advanced Materials Interfaces</em>, e70597 (2026)</div>
+          <a href="https://scholar.google.com/scholar?q=Defect-Driven+Charge+Separation+in+Ba-Doped+SrTiO3" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Plasmonic Au nanoparticles sensitized ZnO/CuO heterostructure for efficient photoelectrochemical water splitting</div>
+          <div class="pub-authors">P. Shinde, A. Punde, S. Shah, A. Waghmare, Y. Hase, B. Bade, V. Doiphode, et al.</div>
+          <div class="pub-journal"><em>International Journal of Hydrogen Energy</em>, 54, 1073–1084 (2024)</div>
+          <a href="https://scholar.google.com/scholar?q=Plasmonic+Au+nanoparticles+sensitized+ZnO+CuO+heterostructure+for+efficient+photoelectrochemical+water+splitting" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Solution-processed synthesis of ZnO/CdS heterostructure photoanode for efficient photoelectrochemical water splitting</div>
+          <div class="pub-authors">V. Doiphode, P. Shinde, A. Punde, S. Shah, D. Kale, Y. Hase, <strong>S. Ladhane</strong>, et al.</div>
+          <div class="pub-journal"><em>Journal of Power Sources</em>, 609, 234712 (2024)</div>
+          <a href="https://scholar.google.com/scholar?q=Solution-processed+synthesis+of+ZnO+CdS+heterostructure+photoanode" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Stabilizing TiO<sub>2</sub>/CsPbI<sub>2</sub>Br Perovskite Buried Interface for All-Inorganic Perovskite toward Highly Efficient Photodetectors</div>
+          <div class="pub-authors">S. Shah, <strong>S. Ladhane</strong>, P. Shinde, V. Doiphode, D. Kale, S. Rahane, et al.</div>
+          <div class="pub-journal"><em>Advanced Materials Interfaces</em>, 12 (12), 2500052 (2025)</div>
+          <a href="https://scholar.google.com/scholar?q=Stabilizing+TiO2+CsPbI2Br+Perovskite+Buried+Interface" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Polymer Passivated All Inorganic Micro-Structured CsPbI<sub>x</sub>Br<sub>y</sub> Perovskite Toward Highly Efficient Photodetectors</div>
+          <div class="pub-authors">S. Shah, A. Punde, D. Kale, Y. Hase, <strong>S. Ladhane</strong>, S. Rahane, V. Doiphode, et al.</div>
+          <div class="pub-journal"><em>Advanced Electronic Materials</em>, 10 (9), 2400042 (2024)</div>
+          <a href="https://scholar.google.com/scholar?q=Polymer+Passivated+All+Inorganic+Micro-Structured+CsPbIxBry+Perovskite" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Unraveling the Properties of Interdigital Electrode-Based &gamma;-In<sub>2</sub>Se<sub>3</sub> Photodetectors for Optimal Performance</div>
+          <div class="pub-authors">Y. Hase, S. Shah, <strong>S. Ladhane</strong>, V. Doiphode, A. Punde, P. Shinde, S. Rahane, et al.</div>
+          <div class="pub-journal"><em>IEEE Sensors Journal</em>, 24 (17), 27380–27392 (2024)</div>
+          <a href="https://scholar.google.com/scholar?q=Unraveling+the+Properties+of+Interdigital+Electrode-Based+In2Se3+Photodetectors" class="doi-link" target="_blank">View Paper / DOI</a>
+        </li>
+
       </ul>
     </section>
 
     <section id="teaching">
       <h2>Teaching &amp; Academic Service</h2>
-      <ul>
+      <ul class="simple-list">
         <li><strong>Physics Instruction &amp; Mentoring:</strong> Undergraduate and exam-oriented instruction covering electronics (diodes, MOSFETs, transistors, flip-flops, adders, K-maps, filters, A/D &amp; D/A converters), sensors, and core physics.</li>
         <li><strong>Peer Review:</strong> Manuscript reviewer for IEEE conference proceedings in Pune.</li>
       </ul>
